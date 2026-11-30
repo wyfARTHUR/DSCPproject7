@@ -1,0 +1,74 @@
+---
+title: "Do digital editions retain checkout share longer?"
+author: "Yifei Wang, Wuyang Wang, Liufeng Yang, Yu Lu, Yuchen Song, Chenyi Tong"
+date: "28 November 2026"
+output:
+  pdf_document:
+    latex_engine: xelatex
+    keep_tex: false
+fontsize: 11pt
+geometry: margin=1in
+documentclass: article
+header-includes:
+  - \usepackage{float}
+  - \usepackage{booktabs}
+  - \hyphenpenalty=10000
+  - \exhyphenpenalty=10000
+  - \setlength{\emergencystretch}{3em}
+  - \AtBeginDocument{\pagestyle{plain}}
+params:
+  data_dir: "data"
+  language: "en"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo=FALSE,message=FALSE,warning=FALSE,
+  out.width="100%",fig.align="center",fig.pos="H")
+source("R/report_helpers.R")
+d<-load_report_data(params$data_dir)
+figures<-report_figures(d,params$language)
+```
+
+# Introduction
+
+We examined how the borrowing shares of print books, ebooks and digital audiobooks change after their peaks in Seattle Public Library records. The source occupies 11.36 GB and contains 45.82 million records; 37.48 million cover January 2010 through February 2025. Audiobook persistence was consistent across the examined samples, while ebook persistence differed by popularity and cohort.
+
+# Data, computation and results
+
+Material type and usage class identify the formats. Normalized titles and creators link 107,817 works with print and a digital edition. Missing data for May and June 2024 remain excluded. Digital formats accounted for 3.9% of borrowing across the three formats in 2010, 46.3% in 2019 and 69.3% in 2024's ten observed months.
+
+```{r context, fig.cap="Monthly borrowing and digital share. May and June 2024 are missing; 2025 ends in February."}
+knitr::include_graphics(figures$context)
+```
+
+Popularity is a work's share of its format's monthly checkouts. After each peak, nonlinear least squares with equal weights fits $s(t)=A\exp(\beta t)$, requiring 12 later observed months. Declining fits away from optimization boundaries yield halving time $H=\log(2)/(-\beta)$. Work fixed effects compare logarithms of these times; exponentiated coefficients give ratios to print. Missing months after first appearance receive zeros when format totals are positive; earlier months remain absent.
+
+HTCondor DAGMan coordinated 50 successful tasks: 16 yearly jobs, one merge, 32 fitting shards and one comparison. Mean execution times and observed resource maxima were:
+
+```{r resources, results='asis'}
+report_resource_table(d,params$language)
+```
+
+Removing March 2020 through December 2021 and refitting changed the pooled ebook ratio to print from 1.03 to **0.92 (95% CI 0.90 to 0.93)**. The audiobook ratio was **1.12 (1.10 to 1.14)**. This shows that the comparison period matters for ebooks.
+
+We define new appearances as print first observed from July 2010, with a digital edition appearing within three months before or after. With pandemic months removed, their ratios were 1.04 and 1.35. Requiring at least ten checkouts in each format's month of peak share gave **1.36 (1.31 to 1.41)** for ebooks and **1.58 (1.52 to 1.65)** for audiobooks.
+
+```{r ratios, fig.cap="Ratios of halving times from work fixed effects; bars show pointwise 95% confidence intervals clustered by work."}
+knitr::include_graphics(figures$ratios)
+```
+
+The ebook ratio was 0.88 for new appearances in 2010 through 2013 and approximately 1.02 to 1.04 thereafter. Matching subtitle aliases changed pooled ratios by less than 0.015. Popular works showed similar patterns in trajectories before the pandemic.
+
+```{r trajectories, fig.cap="Mean shares relative to each format's peak over 36 months; bands show mean ±1.96 SE. Early sample sizes vary."}
+knitr::include_graphics(figures$trajectories)
+```
+
+Median fit $R^2$ was 0.50 to 0.66. Future analyses could add availability and catalogue records and carry uncertainty from the fitted curves into format comparisons.
+
+# Conclusion
+
+The comparisons and trajectories identify distinct borrowing cycles. Audiobooks show longer persistence across the examined samples. For ebooks, the clearest advantage appears among popular books entering both formats at about the same time: fitted halving times are 36% longer than print, versus 58% for audiobooks. Similar patterns before the pandemic reinforce this finding. The results support tracking popularity separately by format and title group when reviewing library collections.
+
+Data: [https://zenodo.org/records/15792698](https://zenodo.org/records/15792698)
+
+Clone: `git clone https://github.com/wyfARTHUR/DSCPproject7.git`
