@@ -1,0 +1,8 @@
+step	works
+eligible works (print + >=1 digital)	107817
+works with print and ebook	100039
+works with print and digital audio	46136
+new release: print and ebook first appear within 3 months, after 2010-06	49839
+new release: print and audio first appear within 3 months, after 2010-06	22867
+new release ebook, decaying print and ebook fits (main)	30783
+new release audio, decaying print and audio fits (main)	14730

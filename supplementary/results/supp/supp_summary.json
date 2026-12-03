@@ -1,0 +1,9 @@
+{
+  "definitions": {
+    "new_release": "print first appears >= 2010-01 + 6 months and the digital edition first appears within +-3 months of print",
+    "popular": ">= 10 checkouts in the peak month of print and of the digital edition",
+    "empirical_half_life": "months from the peak to the first month whose 3-observed-month mean share <= half the peak share; censored if never",
+    "trajectory": "share / own peak share, new releases with >= 36 months of follow-up"
+  },
+  "elapsed_seconds": 112.558
+}

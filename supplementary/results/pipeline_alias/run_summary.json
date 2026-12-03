@@ -1,0 +1,12 @@
+{
+  "analysis_status": "complete",
+  "matching_method": "normalized_title_creator_with_optional_overrides",
+  "fit_rows": 535420,
+  "eligible_works": 113358,
+  "calendar_start": "2010-01",
+  "calendar_end": "2025-02",
+  "excluded_months": ["2024-05", "2024-06"],
+  "pandemic_sensitivity_window": ["2020-03", "2021-12"],
+  "method": "Unweighted nonlinear least squares exponential share decay; log-half-life book fixed effects; book-clustered CR1 covariance",
+  "limitations": ["Observational comparisons; no causal effect of format is identified", "Inventory, licensing, availability and left/right censoring are not controlled", "Absent work-month rows after first appearance are treated as zero checkouts (SPL lists only titles checked out that month)", "Fixed-effect comparisons condition on estimable decaying print and digital fits", "Cluster intervals do not propagate uncertainty from estimated individual decay curves", "Work matches use configured title/creator normalization rules without manual review"]
+}

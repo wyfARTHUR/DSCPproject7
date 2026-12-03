@@ -1,0 +1,7 @@
+format	subset	series	dropout_share
+ebook	new_release (print-ebook works)	32509	0.130671506352087
+print	new_release (print-ebook works)	32115	0.16394208313872
+ebook	new_release_popular (print-ebook works)	3778	0.0701429327686607
+print	new_release_popular (print-ebook works)	3746	0.0480512546716498
+digital_audio	new_release_popular (print-audio works)	2392	0.0376254180602007
+print	new_release_popular (print-audio works)	2370	0.0320675105485232

@@ -1,0 +1,20 @@
+# Supplementary checks for one finished run (supplementary/supp_checks.R).
+# Submit from that run directory after its DAG has finished, for example:
+#   cd chtc_runs/run_auto1
+#   condor_submit -append "container_image = $(cat container_image.txt)" ../../supplementary/chtc/supp.sub
+# Tables and figures come back to supp_out/ in the run directory.
+universe = container
+executable = ../../supplementary/supp.sh
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+transfer_input_files = ../../supplementary/supp_checks.R, code.tar.gz, matching-bundle.rds, results/run/results/all_fits.parquet, shard-0001-input.rds, shard-0002-input.rds, shard-0003-input.rds, shard-0004-input.rds, shard-0005-input.rds, shard-0006-input.rds, shard-0007-input.rds, shard-0008-input.rds, shard-0009-input.rds, shard-0010-input.rds, shard-0011-input.rds, shard-0012-input.rds, shard-0013-input.rds, shard-0014-input.rds, shard-0015-input.rds, shard-0016-input.rds, shard-0017-input.rds, shard-0018-input.rds, shard-0019-input.rds, shard-0020-input.rds, shard-0021-input.rds, shard-0022-input.rds, shard-0023-input.rds, shard-0024-input.rds, shard-0025-input.rds, shard-0026-input.rds, shard-0027-input.rds, shard-0028-input.rds, shard-0029-input.rds, shard-0030-input.rds, shard-0031-input.rds, shard-0032-input.rds
+transfer_output_files = supp_out
+request_cpus = 2
+request_memory = 8GB
+request_disk = 20GB
+environment = "DSCP_CPUS=2"
+log = logs/supp_$(Cluster).log
+output = logs/supp_$(Cluster).out
+error = logs/supp_$(Cluster).err
+requirements = (HasCHTCStaging == true)
+queue

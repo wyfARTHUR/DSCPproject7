@@ -1,0 +1,5 @@
+format	estimate_log_ratio	std_error	ratio_to_print	ci_low	ci_high	books	observations	residual_df	status	scenario	matching_method
+ebook	0.0458996656580521	0.00811583156594244	1.04696935870521	1.03044693269062	1.06375670914506	63184	146572	83386	estimated	main	normalized_title_creator_with_optional_overrides
+digital_audio	0.225596047561303	0.00951577650988483	1.25306938259505	1.22991506115779	1.27665960616748	63184	146572	83386	estimated	main	normalized_title_creator_with_optional_overrides
+ebook	-0.0701366369507502	0.00813064240238343	0.932266429160838	0.917527514317323	0.947242105962304	62643	144699	82054	estimated	omit_pandemic	normalized_title_creator_with_optional_overrides
+digital_audio	0.121613767235136	0.00962871079929791	1.12931783798508	1.10820487470633	1.1508330348477	62643	144699	82054	estimated	omit_pandemic	normalized_title_creator_with_optional_overrides

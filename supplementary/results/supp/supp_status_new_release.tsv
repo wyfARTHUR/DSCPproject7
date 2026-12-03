@@ -1,0 +1,13 @@
+format	status	N
+digital_audio	decaying	17494
+digital_audio	insufficient_post_peak_months	4500
+digital_audio	rate_at_boundary	784
+digital_audio	non_decaying	89
+ebook	decaying	37211
+ebook	insufficient_post_peak_months	8082
+ebook	rate_at_boundary	4173
+ebook	non_decaying	373
+print	decaying	38145
+print	insufficient_post_peak_months	9307
+print	rate_at_boundary	5898
+print	non_decaying	249

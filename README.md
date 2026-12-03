@@ -28,6 +28,14 @@ The real container path and resource requests must match your environment. This 
 not automatically submit jobs. The DAG proceeds from automatic matching directly
 to fitting and plots; no manual review table is required.
 
+## Supplementary checks and report results
+
+The report's numbers beyond the pipeline's default output (new releases, popular
+titles, release cohorts, subtitle aliases, trajectories and fit diagnostics) come
+from **[supplementary/](supplementary/README.md)**. That directory also stores the
+result tables and figures from the 2026-11-28 CHTC run and maps each number in the
+report to the file it comes from.
+
 ## Dataset and project size requirement
 
 - Source filename: `spl-monthly-checkouts_2005-2025.csv`.
