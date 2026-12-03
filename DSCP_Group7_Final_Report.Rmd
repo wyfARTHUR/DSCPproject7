@@ -66,7 +66,7 @@ legend("bottom", c("Ebook", "Digital audiobook"), col = color[1:2],
 
 A ratio of 1 means equal half-lives. Confidence intervals use standard errors clustered by work.
 
-Median fit R² ranged from 0.50 to 0.66. The comparisons cover works with estimable declines in both formats. Their intervals omit uncertainty from fitting individual curves. Copy availability and licensing can also affect how long a title circulates.
+Median fit $R^2$ ranged from 0.50 to 0.66. The comparisons cover works with estimable declines in both formats. Their intervals omit uncertainty from fitting individual curves. Copy availability and licensing can also affect how long a title circulates.
 
 ## Conclusion
 
