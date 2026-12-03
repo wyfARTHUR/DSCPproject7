@@ -1,0 +1,90 @@
+---
+title: "Do digital editions retain checkout share longer?"
+author: "Yifei Wang, Wuyang Wang, Liufeng Yang, Yu Lu, Yuchen Song, Chenyi Tong"
+output:
+  html_document: default
+  pdf_document: default
+---
+
+
+## Introduction
+
+Does checkout share decline more slowly for digital editions than for print? We fitted post-peak decay curves to Seattle Public Library records and compared editions of the same work. Audiobook shares consistently took longer to halve. Ebook results varied by sample and period.
+
+## Data, computation and results
+
+The library's *Checkouts by Title* dataset contains 45.82 million monthly item records (11.36 GB). We analyzed 37.48 million records from January 2010 through February 2025. May and June 2024 were missing. Material type and usage class identified print books, ebooks and digital audiobooks. Standardizing titles and creators linked 107,817 works with print and at least one digital edition. The digital share rose from 3.9% in 2010 to 69.3% in 2024's ten observed months.
+
+We measured popularity as a work's fraction of all checkouts in its format that month. After each work-format pair first appeared, absent records were treated as zero checkouts when the format total was positive. May and June 2024 and zero-total months were excluded, retaining calendar-time gaps.
+
+We fitted $s(t)=A\exp(\beta t)$ from each series' peak by equally weighted nonlinear least squares, estimating both $A$ and $\beta$. Here $t$ is calendar months since the peak; at least 12 later observed months were required. For declining fits inside the optimization bounds, the half-life was $H=\ln(2)/(-\beta)$, with $\beta<0$. Work fixed effects compared log half-lives across formats.
+
+On CHTC, HTCondor ran 16 yearly aggregation jobs in parallel, merged the records across years, split the curve fits across 32 parallel jobs, then compared formats. All 50 jobs finished successfully.
+
+**Table 1. Observed resource use per job, median within each stage**
+
+| Stage | Jobs | Runtime | RAM (GiB) | Disk (GiB) |
+|:------|-----:|--------:|----------:|-----------:|
+| Yearly aggregation | 16 | 370 s | 0.70 | 1.12 |
+| Merge | 1 | 369 s | 1.91 | 3.71 |
+| Curve fitting | 32 | 56 s | 0.44 | 0.38 |
+| Comparison | 1 | 38 s | 0.31 | 1.00 |
+
+### How long did checkout share persist?
+
+Across 59,738 works with comparable fits, ebook half-lives were 3% longer than print and audiobook half-lives were 24% longer. When we removed March 2020 through December 2021 and refitted the curves, ebook half-lives were 8% shorter than print and audiobook half-lives were 12% longer.
+
+For newly observed works, print first appeared in July 2010 or later and digital appeared within three months of print. Popular pairs had at least ten checkouts per edition in its peak-share month.
+
+**Figure 1. Digital-to-print half-life ratios, pandemic months excluded**
+
+```{r half_life, echo=FALSE, fig.width=7, fig.height=3.4, out.width='100%', fig.alt='Ebook and audiobook half-life ratios by sample, with 95% confidence intervals.'}
+# Values from supplementary/results/supp/supp_fe_comparison.tsv, omit_pandemic scenario.
+ratio <- c(0.918996925789454, 1.11738884466926, 1.04329244792587, 1.34495564818871, 1.3563330519888, 1.58097857260794)
+lower <- c(0.903883035135925, 1.09552248655318, 1.02322075760886, 1.31612722369508, 1.30800199593854, 1.51733748828611)
+upper <- c(0.934363536852381, 1.13969164988993, 1.06375786828519, 1.37441552991824, 1.40644995468623, 1.64728892968216)
+y <- c(6, 5.5, 4, 3.5, 2, 1.5)
+color <- rep(c("#006D70", "#A64B21"), 3)
+symbol <- rep(c(16, 15), 3)
+par(mar = c(4, 9.5, 1, 0.5))
+plot(NA, xlim = c(0.8, 2.13), ylim = c(0.5, 6.6), axes = FALSE,
+     xlab = "Half-life relative to print", ylab = "")
+axis(1, at = seq(0.8, 1.6, by = 0.2))
+axis(2, at = c(5.75, 3.75, 1.75), las = 1, tick = FALSE, cex.axis = 0.8,
+     labels = c("All comparable works
+59,187 works", "Newly observed
+33,919 works",
+                "Popular newly observed
+5,291 works"))
+abline(v = 1, lty = 2, col = "grey55")
+segments(lower, y, upper, y, col = color, lwd = 2)
+points(ratio, y, pch = symbol, col = color)
+text(1.69, y, sprintf("%.2f (%.2f–%.2f)", ratio, lower, upper), adj = 0, cex = 0.8)
+legend("bottom", c("Ebook", "Digital audiobook"), col = color[1:2],
+       pch = symbol[1:2], horiz = TRUE, bty = "n", cex = 0.8)
+```
+
+A ratio of 1 means equal half-lives. Confidence intervals use standard errors clustered by work.
+
+Median fit R² ranged from 0.50 to 0.66. The comparisons cover works with estimable declines in both formats. Their intervals omit uncertainty from fitting individual curves. Copy availability and licensing can also affect how long a title circulates.
+
+## Conclusion
+
+Audiobooks retained checkout share longer than print. For ebooks, the clearest advantage appeared among popular, newly observed works. Excluding pandemic months, their ebook half-lives were 36% longer than print and audiobook half-lives were 58% longer. Borrowing patterns alone cannot establish reader preference.
+
+## Contributions
+
+Every member contributed fully to all four parts of the project, so we assigned each member a weight of 1 in every category.
+
+| Member | Proposal | Coding | Presentation | Report |
+|:-------|---------:|-------:|-------------:|-------:|
+| Yifei Wang | 1 | 1 | 1 | 1 |
+| Wuyang Wang | 1 | 1 | 1 | 1 |
+| Liufeng Yang | 1 | 1 | 1 | 1 |
+| Yu Lu | 1 | 1 | 1 | 1 |
+| Yuchen Song | 1 | 1 | 1 | 1 |
+| Chenyi Tong | 1 | 1 | 1 | 1 |
+
+Data: <https://zenodo.org/records/15792698>
+
+`git clone https://github.com/wyfARTHUR/DSCPproject7.git`
