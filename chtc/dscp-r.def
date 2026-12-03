@@ -6,11 +6,15 @@ From: rocker/r2u:24.04
 
 %post
     export DEBIAN_FRONTEND=noninteractive
+    # CHTC fakeroot builds: apt's _apt sandbox user cannot write the bound /tmp,
+    # so let apt run as the (fake) root user during the build only.
+    echo 'APT::Sandbox::User "root";' > /etc/apt/apt.conf.d/99-chtc-fakeroot
     apt-get update
     apt-get install -y --no-install-recommends \
         r-cran-data.table r-cran-arrow r-cran-stringi r-cran-digest \
         r-cran-jsonlite r-cran-ggplot2 r-cran-zip ca-certificates tar gzip
     apt-get clean
+    rm -f /etc/apt/apt.conf.d/99-chtc-fakeroot
 
 %environment
     export LC_ALL=C.UTF-8
